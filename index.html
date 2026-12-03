@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>最短的捷徑，就是繞遠路。｜我們的市長 沈伯洋</title>
-<meta name="description" content="2026 台北市長選舉，沈伯洋從宣布參選到開票的影音回顧。資料來源：YouTube @PumaShen、puma.taipei。">
+<title>最短的捷徑，就是繞遠路。｜我們的市長 沈伯洋・非官方影音回顧</title>
+<meta name="description" content="2026 台北市長選舉，沈伯洋從宣布參選到開票的非官方影音回顧（非競選團隊官方網站）。資料來源：YouTube @PumaShen、puma.taipei。">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta property="og:title" content="最短的捷徑，就是繞遠路。｜我們的市長 沈伯洋">
+<meta property="og:title" content="最短的捷徑，就是繞遠路。｜我們的市長 沈伯洋・非官方影音回顧">
 <meta property="og:description" content="一個非官方的影音回顧：從宣布參選到開票，491 支影片，六條洋流。">
 <meta property="og:image" content="https://isnylo0o0-design.github.io/pumawave/og-cover.png">
 <meta property="og:url" content="https://isnylo0o0-design.github.io/pumawave/">
@@ -827,7 +827,7 @@ function showPop(p, x, y) {   // the hover panel for a district: what its reside
     const bar = mk('div', 'pb'); Object.values(DIST).forEach(x => { const i = mk('i', x.district === p.name ? 'me' : '', null, bar); i.style.flex = x.posts; });
     mk('div', 'ph', '最在意的三件事'); [1, 2, 3].forEach(k => { const r = mk('div', 'pi'); mk('em', '', '0' + k, r); mk('b', '', D['i' + k], r); mk('span', '', D['k' + k], r); });
     const v = mk('div', 'pv'); v.append('台北大洋流 '); mk('b', '', D.voyage_date.slice(5).replace('-', '/').replace(/^0/, '').replace('/0', '/'), v); v.append(`｜${D.voyage} 開講回應・點一下看更多`);
-    mk('div', 'pv', '資料：puma.taipei 台北民意觀察室（CC BY 4.0）'); }
+    mk('div', 'pv', '資料：puma.taipei 台北民意觀察室（CC BY 4.0・本站經摘要改寫）'); }
   const w = 300, left = x + 24 + w > innerWidth - 12 ? x - 24 - w : x + 24, top = Math.max(12, Math.min(innerHeight - el.offsetHeight - 12, y - 60));
   el.style.left = left + 'px'; el.style.top = top + 'px'; el.classList.add('on');
 }
@@ -1168,7 +1168,7 @@ function facade(v) {
 }
 function playIn(fr, v, muted, start, end) {
   const f = document.createElement('iframe'); f.dataset.muted = muted ? '1' : '0';
-  f.src = `https://www.youtube.com/embed/${v.youtube_id}?autoplay=1&rel=0&playsinline=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}${muted ? '&mute=1' : ''}${start ? '&start=' + start : ''}${end ? '&end=' + end : ''}`;
+  f.src = `https://www.youtube-nocookie.com/embed/${v.youtube_id}?autoplay=1&rel=0&playsinline=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}${muted ? '&mute=1' : ''}${start ? '&start=' + start : ''}${end ? '&end=' + end : ''}`;
   f.addEventListener('load', () => { try { f.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 1, channel: 'widget' }), '*'); } catch (_) {} });
   if (!muted) duck(true);
   f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin'; f.title = v.title;
@@ -1298,7 +1298,7 @@ function fillDrawer() {
     const rv = VBY[D.voyage_video]; if (rv) { const b = el('button', 'pill', '▶ 看這場開講', vy); b.type = 'button'; b.onclick = () => { closeDrawer(); openVideo(rv, null); }; }
     const src = el('div', 'vsrc'); src.append('資料：');
     [['台北民意觀察室', 'https://puma.taipei/observatory'], ['台北大洋流政策圖卡', 'https://puma.taipei/taipei-current']].forEach(([t, u], i) => { if (i) src.append('、'); const a = el('a', '', t, src); a.href = u; a.target = '_blank'; a.rel = 'noopener'; });
-    src.append('（puma.taipei，CC BY 4.0）。投稿期間 2026.09.08–11.25。');
+    src.append('（puma.taipei，'); { const a = el('a', '', 'CC BY 4.0', src); a.href = 'https://creativecommons.org/licenses/by/4.0/deed.zh-hant'; a.target = '_blank'; a.rel = 'noopener license'; } src.append('；本站經摘要改寫）。投稿期間 2026.09.08–11.25。');
   }
   const box = document.getElementById('dlist');
   listRows(box, list, k => { const v = list[k]; closeDrawer(); openVideo(v, null); }); drawer._list = list;
@@ -1349,12 +1349,13 @@ function buildAbout(last, total) {
   H('這是什麼');
   P('這是一份影音回顧，不是競選團隊的官方網站。從宣布參選、投票到選後的感謝祭，把沈伯洋公開的影片排成六條洋流；也想邀請立場不同的朋友，從一支影片開始認識他。');
   H('怎麼逛');
-  UL(['▶ 自動輪播：照時間順序，一支接一支播放精選片段，約 20 分鐘', '接一顆水滴：接住一句他說過的話，或一個有意思的政見，每則都附出處，能看影片的可以直接播', '島嶼電台：選單上的「♫ 島嶼電台」，一份島嶼的歌單，都從歌手與唱片公司的官方 YouTube 頻道播放', '城市板塊：點台北光點潛入十二區，看各區市民最在意的事、伯洋在台北大洋流怎麼回應', '導讀：七個階段各自發生了什麼、可以從哪幾支看起', '我的洋流：收藏喜歡的影片，也能複製成連結分享', '點台灣：切換成時間軸；點台灣上的「台北」光點：看十二個行政區；點標題：重新開場', '停著不動一會兒，海面會浮出一句影片標題裡的話',
+  UL(['▶ 自動輪播：照時間順序快速走過精選影片，每站約 5 秒；想看哪一支，在卡片裡按播放', '接一顆水滴：接住一句他說過的話，或一個有意思的政見，每則都附出處，能看影片的可以直接播', '島嶼電台：選單上的「♫ 島嶼電台」，一份島嶼的歌單，都從歌手與唱片公司的官方 YouTube 頻道播放', '城市板塊：點台北光點潛入十二區，看各區市民最在意的事、伯洋在台北大洋流怎麼回應', '導讀：七個階段各自發生了什麼、可以從哪幾支看起', '我的洋流：收藏喜歡的影片，也能複製成連結分享', '點台灣：切換成時間軸；點台灣上的「台北」光點：看十二個行政區；點標題：重新開場', '停著不動一會兒，海面會浮出一句影片標題裡的話',
     ...(FEEDBACK.action ? ['留言：想法、問題、推薦、指正，都可以'] : [])]);
   // 3 · data
   el = page('資料');
   H('資料來源');
   UL(['YouTube @PumaShen 頻道，以及 puma.taipei「每日受訪」', '標題與日期照原文；精選、導讀與自撰摘要由整理者挑選撰寫', '影片版權屬原頻道，本站只嵌入播放、不轉存']);
+  { const p = P('台北民意觀察室、台北大洋流政策圖卡與政策專區的內容取自 puma.taipei，依 '); const a = document.createElement('a'); a.href = 'https://creativecommons.org/licenses/by/4.0/deed.zh-hant'; a.target = '_blank'; a.rel = 'noopener license'; a.textContent = 'CC BY 4.0 授權'; p.append(a, '使用；本站經摘要改寫，並非原文。'); }
   H('更新紀錄');
   UL([`2026-12-01　初版，收錄 ${total} 支影片（資料至 2026-11-30）`, '2026-12-01　加入自動輪播、抽一顆水滴、導讀、我的洋流；選後的感謝祭成為「繼續出發」', '2026-12-02　城市板塊改為「十二區，十二種聲音」（資料：台北民意觀察室、台北大洋流政策圖卡）；抽一顆水滴改為「接一顆水滴」，收錄影片標題語錄 15、各場合現場發言 21、政見 15，共 51 則，各附出處；板塊改為滑過顯示各區最在意的三件事；新增島嶼電台（29 首）；點開影片預設有聲音', '2026-12-03　自動輪播改為快速導覽（每站約 5 秒，由右向左換頁）；選中的洋流顏色加深；點台北進十二區不再誤點到洋流上的影片', '之後值得留下的影音，會陸續加進來']);
   if (last) {
@@ -1488,7 +1489,7 @@ function closeRadio() { const R = document.getElementById('radio'); R.hidden = t
 function radioPlay(k) { if (!SONGS.length) return; radio.i = (k + SONGS.length) % SONGS.length; const g = SONGS[radio.i], F = document.getElementById('rFrame');
   document.getElementById('rStart').hidden = true; F.querySelector('iframe')?.remove();
   const f = document.createElement('iframe'); f.id = 'rIframe'; f.title = `${g.title} — ${g.artist}`; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
-  f.src = `https://www.youtube.com/embed/${g.youtube_id}?autoplay=1&rel=0&playsinline=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
+  f.src = `https://www.youtube-nocookie.com/embed/${g.youtube_id}?autoplay=1&rel=0&playsinline=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
   f.addEventListener('load', () => { try { f.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 2, channel: 'widget' }), '*'); } catch (_) {} });
   F.append(f); duck(true);
   document.getElementById('rTitle').textContent = g.title; document.getElementById('rArtist').textContent = `${g.artist}・頻道：${g.channel}`;
