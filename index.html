@@ -1198,7 +1198,7 @@ function showVideo(i, autoplay) {
   if (v.summary) { d.append(v.summary); const sm = document.createElement('small'); sm.textContent = v.summary_src === '自撰' ? '摘要：整理者撰寫，依影片標題與說明欄' : '摘要：' + v.summary_src; d.append(sm); }
   const tg = $('ptags'); tg.textContent = ''; v.tagsA.forEach(x => { const s = document.createElement('span'); s.textContent = '#' + x; tg.append(s); });
   const L = $('plinks'); L.textContent = '';
-  [['▶ 在 YouTube 觀看・支持原頻道', watchUrl(v), 'yt'], ['@PumaShen 頻道', 'https://www.youtube.com/@PumaShen?sub_confirmation=1'], ...(v.source_url && !/youtube\.com/.test(v.source_url) ? [['puma.taipei 原頁', v.source_url]] : [])].forEach(([lab, href, cls]) => {
+  [['▶ 在 YouTube 觀看・支持 PumaShen 頻道', watchUrl(v), 'yt'], ...(v.source_url && !/youtube\.com/.test(v.source_url) ? [['puma.taipei 原頁', v.source_url]] : [])].forEach(([lab, href, cls]) => {
     const a = document.createElement('a'); a.href = href; a.target = '_blank'; a.rel = 'noopener'; a.textContent = lab; if (cls) a.className = cls; const s = document.createElement('span'); s.textContent = '↗'; a.append(s); L.append(a); });
   const fv = document.createElement('button'); fv.type = 'button'; const updF = () => { fv.textContent = isFav(v) ? '✓ 已在我的洋流' : '＋ 收進我的洋流'; fv.setAttribute('aria-pressed', isFav(v)); };
   updF(); fv.onclick = () => { toggleFav(v); updF(); ping(v.o); };
