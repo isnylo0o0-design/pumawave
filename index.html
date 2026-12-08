@@ -517,6 +517,15 @@ body.city .cta,body.city .legend,body.city .fact,body.city .quote{opacity:0;poin
 
 <script>
 {
+// ---------- puma.taipei 已下線 → 連到網際網路檔案館的封存頁 ----------
+// 官方網站 2026 年 12 月起只剩「FUTURE SOON」告別頁。資料檔裡的原始網址保留不動，畫面上的連結一律改指向
+// Wayback Machine 在下線前（2026-12-06 前後）的封存；沒有封存的頁面，Wayback 會自己顯示「尚未封存」。
+const ARCH_TS = '20261206000000';
+const archUrl = u => /^https?:\/\/(www\.)?puma\.taipei(\/|$)/i.test(u || '') ? `https://web.archive.org/web/${ARCH_TS}/${u}` : u;
+const fixLinks = root => { (root.querySelectorAll ? root.querySelectorAll('a[href*="puma.taipei"]') : []).forEach(a => { if (!a.href.includes('web.archive.org')) { a.href = archUrl(a.getAttribute('href')); a.title = '官方網站已下線，開啟網際網路檔案館的封存頁'; } }); };
+const linkObs = new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) { if (n.matches && n.matches('a[href*="puma.taipei"]')) fixLinks(n.parentNode || document); else fixLinks(n); } })));
+linkObs.observe(document.documentElement, { childList: true, subtree: true });
+document.addEventListener('DOMContentLoaded', () => fixLinks(document));
 // ---------- feedback ----------
 // 留言送到 Google 表單：建好表單後，把 formResponse 網址與每個欄位的 entry 編號填進來。留空時，留言框會說「還在準備中」，不會送出。
 // 目前沒有接表單，所以留言按鈕、卡片上的「對這支有話想說」、關於頁的邀請都不會出現；填好 action 後會自動出現。
@@ -1198,7 +1207,7 @@ function showVideo(i, autoplay) {
   if (v.summary) { d.append(v.summary); const sm = document.createElement('small'); sm.textContent = v.summary_src === '自撰' ? '摘要：整理者撰寫，依影片標題與說明欄' : '摘要：' + v.summary_src; d.append(sm); }
   const tg = $('ptags'); tg.textContent = ''; v.tagsA.forEach(x => { const s = document.createElement('span'); s.textContent = '#' + x; tg.append(s); });
   const L = $('plinks'); L.textContent = '';
-  [['▶ 在 YouTube 觀看・支持 PumaShen 頻道', watchUrl(v), 'yt'], ...(v.source_url && !/youtube\.com/.test(v.source_url) ? [['puma.taipei 原頁', v.source_url]] : [])].forEach(([lab, href, cls]) => {
+  [['▶ 在 YouTube 觀看・支持 PumaShen 頻道', watchUrl(v), 'yt'], ...(v.source_url && !/youtube\.com/.test(v.source_url) ? [['puma.taipei 原頁（封存）', archUrl(v.source_url)]] : [])].forEach(([lab, href, cls]) => {
     const a = document.createElement('a'); a.href = href; a.target = '_blank'; a.rel = 'noopener'; a.textContent = lab; if (cls) a.className = cls; const s = document.createElement('span'); s.textContent = '↗'; a.append(s); L.append(a); });
   const fv = document.createElement('button'); fv.type = 'button'; const updF = () => { fv.textContent = isFav(v) ? '✓ 已在我的洋流' : '＋ 收進我的洋流'; fv.setAttribute('aria-pressed', isFav(v)); };
   updF(); fv.onclick = () => { toggleFav(v); updF(); ping(v.o); };
@@ -1355,8 +1364,9 @@ function buildAbout(last, total) {
   H('資料來源');
   UL(['YouTube @PumaShen 頻道，以及 puma.taipei「每日受訪」', '標題與日期照原文；精選、導讀與自撰摘要由整理者挑選撰寫', '影片版權屬原頻道，本站只嵌入播放、不轉存']);
   { const p = P('台北民意觀察室、台北大洋流政策圖卡與政策專區的內容取自 puma.taipei，依 '); const a = document.createElement('a'); a.href = 'https://creativecommons.org/licenses/by/4.0/deed.zh-hant'; a.target = '_blank'; a.rel = 'noopener license'; a.textContent = 'CC BY 4.0 授權'; p.append(a, '使用；本站經摘要改寫，並非原文。'); }
+  P('puma.taipei 已於 2026 年 12 月下線。本站所有指向 puma.taipei 的連結，改為開啟網際網路檔案館（Wayback Machine）在下線前的封存頁；少數沒有被封存的頁面會顯示「尚未封存」。');
   H('更新紀錄');
-  UL([`2026-12-01　初版，收錄 ${total} 支影片（資料至 2026-11-30）`, '2026-12-01　加入自動輪播、抽一顆水滴、導讀、我的洋流；選後的感謝祭成為「繼續出發」', '2026-12-02　城市板塊改為「十二區，十二種聲音」（資料：台北民意觀察室、台北大洋流政策圖卡）；抽一顆水滴改為「接一顆水滴」，收錄影片標題語錄 15、各場合現場發言 21、政見 15，共 51 則，各附出處；板塊改為滑過顯示各區最在意的三件事；新增島嶼電台（29 首）；點開影片預設有聲音', '2026-12-03　自動輪播改為快速導覽（每站約 5 秒，由右向左換頁）；選中的洋流顏色加深；點台北進十二區不再誤點到洋流上的影片', '之後值得留下的影音，會陸續加進來']);
+  UL([`2026-12-01　初版，收錄 ${total} 支影片（資料至 2026-11-30）`, '2026-12-01　加入自動輪播、抽一顆水滴、導讀、我的洋流；選後的感謝祭成為「繼續出發」', '2026-12-02　城市板塊改為「十二區，十二種聲音」（資料：台北民意觀察室、台北大洋流政策圖卡）；抽一顆水滴改為「接一顆水滴」，收錄影片標題語錄 15、各場合現場發言 21、政見 15，共 51 則，各附出處；板塊改為滑過顯示各區最在意的三件事；新增島嶼電台（29 首）；點開影片預設有聲音', '2026-12-03　自動輪播改為快速導覽（每站約 5 秒，由右向左換頁）；選中的洋流顏色加深；點台北進十二區不再誤點到洋流上的影片', '2026-12-08　puma.taipei 官方網站下線，站內相關連結改為開啟網際網路檔案館的封存頁', '之後值得留下的影音，會陸續加進來']);
   if (last) {
     const det = document.createElement('details'); det.className = 'res'; const sum = document.createElement('summary'); sum.textContent = '投票結果'; det.append(sum); el.append(det);
     const box = document.createElement('div'); box.className = 'result';
